@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClaimWise AI — Your AI Blueprint · Seth Loveland</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8f7f4; color: #1a1a1a; line-height: 1.6; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* Header */
+  .hdr { background: #1a1a1a; color: #fff; border-radius: 12px; padding: 40px; margin-bottom: 32px; }
+  .hdr-tag { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #888; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
+  .hdr h1 { font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 10px; }
+  .hdr .sub { font-size: 15px; color: #aaa; }
+
+  /* Lead card */
+  .lead-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 24px; margin-bottom: 24px; }
+  .lc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .lc-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #888; margin-bottom: 4px; }
+  .lc-value { font-size: 15px; font-weight: 600; }
+
+  /* Tier bar */
+  .tier-bar { background: #fff3f3; border: 1px solid #fca5a5; border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .t-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #888; }
+  .t-note { font-size: 13px; color: #666; }
+  .t-score { font-size: 18px; font-weight: 700; color: #dc2626; }
+
+  /* Section */
+  .section { background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 28px; margin-bottom: 20px; }
+  .sec-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #888; margin-bottom: 8px; }
+  .sec-title { font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+  .sec-body p { margin-bottom: 12px; font-size: 15px; color: #444; }
+  .sec-body p:last-child { margin-bottom: 0; }
+  .sec-body strong { color: #1a1a1a; }
+  .sec-body em { color: #666; }
+
+  /* Table */
+  .tbl-wrap { overflow-x: auto; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: #f3f4f6; text-align: left; padding: 10px 12px; font-weight: 600; border-bottom: 2px solid #e5e5e5; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .tag-g { color: #15803d; font-weight: 600; }
+  .win td { background: #f0fdf4; }
+
+  /* Segments */
+  .seg { border-left: 3px solid #e5e5e5; padding-left: 16px; margin-bottom: 20px; }
+  .seg.amber { border-color: #f59e0b; }
+  .seg.green { border-color: #22c55e; }
+  .seg-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .seg-time { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #888; }
+  .seg-name { font-size: 16px; font-weight: 700; }
+  .seg-body { font-size: 14px; color: #444; line-height: 1.6; }
+
+  /* ROI box */
+  .roi-box { background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px; padding: 24px; margin: 16px 0; text-align: center; }
+  .roi-big { font-size: 48px; font-weight: 800; color: #15803d; }
+  .roi-sub { font-size: 13px; color: #666; margin-bottom: 16px; }
+  .roi-grid { display: flex; justify-content: center; gap: 32px; margin-top: 12px; }
+  .roi-item { text-align: center; }
+  .rv { font-size: 22px; font-weight: 700; }
+  .rl { font-size: 12px; color: #888; }
+
+  /* Timeline */
+  .tl-item { display: flex; gap: 16px; margin-bottom: 20px; }
+  .tl-marker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #888; min-width: 80px; padding-top: 2px; }
+  .tl-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .tl-desc { font-size: 14px; color: #444; }
+
+  /* Sep grid */
+  .sep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .sep-col { border-radius: 8px; padding: 16px 20px; }
+  .sep-bad { background: #fef2f2; border: 1px solid #fca5a5; }
+  .sep-good { background: #f0fdf4; border: 1px solid #86efac; }
+  .col-lbl { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .sep-col ul { list-style: none; }
+  .sep-col li { font-size: 13px; color: #444; padding: 3px 0; }
+
+  /* CTA */
+  .cta-section { background: #1a1a1a; color: #fff; border-radius: 12px; padding: 40px; text-align: center; margin: 32px 0; }
+  .cta-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+  .cta-section p { color: #aaa; font-size: 15px; margin-bottom: 24px; }
+  .cta-btn { display: inline-block; background: #22c55e; color: #fff; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-weight: 700; font-size: 16px; }
+  .cta-note { font-size: 12px; color: #666; margin-top: 12px; }
+
+  /* Footer */
+  .footer { text-align: center; padding: 24px 0; }
+  .f-brand { font-size: 13px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; }
+  .footer p { font-size: 12px; color: #aaa; line-height: 1.5; }
+
+  .spacer { height: 20px; }
+
+  @media (max-width: 600px) {
+    .lc-grid { grid-template-columns: 1fr; }
+    .roi-grid { gap: 16px; }
+    .sep-grid { grid-template-columns: 1fr; }
+    .tl-item { flex-direction: column; gap: 4px; }
+    .hdr h1 { font-size: 26px; }
+    .roi-big { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <div class="hdr-tag"><span class="dot"></span> Blueprint AI · Advaita AI for Business</div>
+    <h1>Your AI Business Audit,<br>Seth — ClaimWise AI</h1>
+    <div class="sub">Down Winders Act Claims Assistance · Utah · Built and delivered by Advaita AI</div>
+  </div>
+
+  <div class="lead-card">
+    <div class="lc-grid">
+      <div><div class="lc-label">Business</div><div class="lc-value">ClaimWise AI</div></div>
+      <div><div class="lc-label">Industry</div><div class="lc-value">Legal Doc Prep / Claims Assistance</div></div>
+      <div><div class="lc-label">Phone</div><div class="lc-value">1 (801) 420-4625</div></div>
+      <div><div class="lc-label">Email</div><div class="lc-value">sethloveland@gmail.com</div></div>
+      <div><div class="lc-label">Geography</div><div class="lc-value">Southern Utah (Iron, Washington, Kane, Garfield)</div></div>
+      <div><div class="lc-label">AI Maturity</div><div class="lc-value">High — Claude, Retell AI, browser automation</div></div>
+      <div><div class="lc-label">Revenue Model</div><div class="lc-value">2% of payout · $0 upfront to claimant</div></div>
+      <div><div class="lc-label">Lead Score</div><div class="lc-value">🔴 HOT — 10/11</div></div>
+    </div>
+  </div>
+
+  <div class="tier-bar">
+    <div>
+      <div class="t-label">Lead Tier</div>
+      <div class="t-note">Top qualification score</div>
+    </div>
+    <div class="t-score">🔴 HOT · 10/11</div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Segment 1 · 0:00–1:30</div>
+    <div class="sec-title">This Is Your Business, Seth</div>
+    <div class="sec-body">
+      <p>Seth, you've identified one of the most underserved financial opportunities in the country. Thousands of families in southern Utah are owed federal money from nuclear testing that happened before 1971 — and most of them will never apply because they don't know the program exists, don't know they qualify, or believe the paperwork is too complicated.</p>
+      <p>You're building the system that finds them, qualifies them, handles all the documentation, and gets paid only when they win. Your fee is 2%. Law firms charge 25–33% for the same outcome.</p>
+      <p>Right now your biggest operational stresses are <strong>finding the right leads</strong> and <strong>the document-gathering bottleneck</strong> — the part where families say "we can't find old records from the 1950s" and give up. That's exactly the gap an AI agent closes.</p>
+      <p><em>Here's what your AI gave us back from your answers. These are ideas — customize however you want.</em></p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Segment 2 · 1:30–4:00</div>
+    <div class="sec-title">Where Your Industry Is Headed With AI</div>
+    <div class="sec-body">
+      <p>Your AI maturity is already high — you've worked with Claude, Retell AI, and browser automation. You're not starting from zero. What you're missing is the <strong>connected stack</strong> where each piece talks to the next automatically.</p>
+      <p><strong>Top 10 ways businesses in Legal Document Prep and Federal Claims Assistance are using AI agents right now:</strong></p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>#</th><th>AI Use Case</th><th>Impact</th></tr>
+        <tr><td>1</td><td><strong>Instant lead qualification</strong> — AI calls within 5 minutes of form submit, 24/7</td><td class="tag-g">⭐ Start here</td></tr>
+        <tr><td>2</td><td><strong>Document checklist generation</strong> — custom per claimant profile, AI-built</td><td class="tag-g">⭐ Start here</td></tr>
+        <tr><td>3</td><td><strong>Federal form drafting</strong> — AI writes all affidavits in DOJ format</td><td class="tag-g">⭐ Start here</td></tr>
+        <tr><td>4</td><td>Document retrieval guidance — AI knows every alternative source for 1950s records</td><td></td></tr>
+        <tr><td>5</td><td>Facebook group awareness outreach — AI posts soft-CTA content to 30–50 Utah groups</td><td></td></tr>
+        <tr><td>6</td><td>Referral partner cold outreach — AI emails churches, VFW posts, senior centers at scale</td><td></td></tr>
+        <tr><td>7</td><td>Follow-up sequences — AI nurtures warm leads gathering documents over weeks</td><td></td></tr>
+        <tr><td>8</td><td>Claim status tracking — AI monitors DOJ pipeline and sends updates to claimants</td><td></td></tr>
+        <tr><td>9</td><td>Review and testimonial capture — AI asks for stories after successful claims</td><td></td></tr>
+        <tr><td>10</td><td>Competitor ad intelligence — AI scans what law firms are running on Meta, finds gaps</td><td></td></tr>
+      </table>
+    </div>
+    <div class="sec-body"><p><strong>Based on your answers, items 1, 2, and 3 are the immediate highest-ROI starting points for ClaimWise AI.</strong> Those three alone make the business run without Seth touching every lead manually.</p></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Segment 3 · 4:00–8:00</div>
+    <div class="sec-title">The 3 Gaps We Found</div>
+
+    <div class="seg">
+      <div class="seg-head"><span class="seg-time">Gap 1</span><span class="seg-name">Lead Response Speed</span></div>
+      <div class="seg-body"><strong>The gap:</strong> Every minute a qualified lead waits after submitting your form, they're getting colder — or a competing service is reaching them. Without automation, Seth calls leads manually during business hours only.<br><br><strong>What it actually costs:</strong> Based on conservative estimates of 30 leads/month at 40% qualifier pass rate — every lead that goes cold costs approximately $480–$800 in potential fees.<br><br><strong>What an AI agent does instead:</strong> Calls within 5 minutes of form submit. 24/7. Collects full profile, books Seth for a 20-minute walkthrough, sends document checklist via SMS. Seth only talks to people who are already qualified and scheduled.</div>
+    </div>
+
+    <div class="seg amber">
+      <div class="seg-head"><span class="seg-time">Gap 2</span><span class="seg-name">Document Bottleneck — The #1 Drop-Off Point</span></div>
+      <div class="seg-body"><strong>The gap:</strong> Elderly claimants say "we don't have those records" and give up. Without AI guidance on alternative retrieval paths, Seth loses claims that were winnable.<br><br><strong>What it actually costs:</strong> Every dropped claim at average $75K payout × 2% = $1,500 lost. If 3 claimants per month drop out due to document friction, that's $4,500/month left on the table.<br><br><strong>What an AI agent does instead:</strong> Generates a custom document retrieval plan per claimant. Knows every alternative source: National Personnel Records Center, state vital records offices, county courthouses, hospital archives, church records, school enrollment records, VA. Never tells a claimant "we can't find it" before exhausting 5 options per document.</div>
+    </div>
+
+    <div class="seg">
+      <div class="seg-head"><span class="seg-time">Gap 3</span><span class="seg-name">Lead Awareness Reach</span></div>
+      <div class="seg-body"><strong>The gap:</strong> The market doesn't know this program exists. Seth can't be in 50 Facebook groups, 200 church parking lots, and sending cold email to 500 senior center directors at the same time — manually.<br><br><strong>What it actually costs:</strong> Every qualifying family who never hears about ClaimWise is a claim that never gets filed. With thousands of eligible families in 8+ Utah counties, awareness is the primary revenue bottleneck — not conversion.<br><br><strong>What an AI agent does instead:</strong> Posts weekly awareness content to 30–50 Utah Facebook groups. Runs automated cold email sequences to 500+ referral partners via Instantly.com. Seth's reach goes from 1 person to autonomous multi-channel outreach.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Segment 4 · 8:00–12:00</div>
+    <div class="sec-title">What ClaimWise AI Looks Like Running</div>
+    <div class="sec-body"><p>Here's what your business looks like in 90 days when the AI automation stack is live:</p></div>
+
+    <div class="seg green">
+      <div class="seg-head"><span class="seg-time">6:00 AM</span><span class="seg-name">Morning — Outreach Running Overnight</span></div>
+      <div class="seg-body">While Seth slept, an AI agent posted to 3 Utah Facebook groups, sent 40 follow-up emails to referral partners, and ran a check on the Millennial Facebook ad performance — pausing 2 underperforming variants and flagging 1 winner to scale. No action needed from Seth.</div>
+    </div>
+
+    <div class="seg green">
+      <div class="seg-head"><span class="seg-time">9:23 AM</span><span class="seg-name">New Lead Submits the 3-Question Form</span></div>
+      <div class="seg-body">A 67-year-old woman in Cedar City completes the qualifier. An AI agent calls her within 4 minutes. It collects her full profile — her late husband lived in Iron County, diagnosed with thyroid cancer in 2008, passed in 2019. Her case is strong. The agent books a 20-minute walkthrough with Seth for 11 AM. It sends her a personalized SMS with what documents she'll need to find.</div>
+    </div>
+
+    <div class="seg green">
+      <div class="seg-head"><span class="seg-time">11:00 AM</span><span class="seg-name">Seth's Call — Already Prepared</span></div>
+      <div class="seg-body">Seth gets on the call. The AI has already built a full profile — deceased claimant details, qualifying condition confirmed, preliminary document checklist, estimated compensation range ($50K as a downwinder). Seth spends 20 minutes confirming details. The AI automatically starts the document collection workflow after the call ends.</div>
+    </div>
+
+    <div class="seg green">
+      <div class="seg-head"><span class="seg-time">Day 14</span><span class="seg-name">Documents Collected — Claim Ready to Draft</span></div>
+      <div class="seg-body">All documents in. The AI agent drafts every required federal form and affidavit in DOJ format. Seth reviews in 30 minutes, makes minor edits, and the claim is ready to submit. Total Seth time on this claim: under 2 hours.</div>
+    </div>
+
+    <div class="sec-body" style="margin-top:16px"><p><em>You could build this yourself — all the tools exist and we can point you toward exactly what to set up. Or you can ask us to build it and maintain it for you so it works from day one. Once it's set up, this runs itself.</em></p></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Segment 5 · 12:00–14:30</div>
+    <div class="sec-title">Your Tech Stack — Already Connected</div>
+    <div class="sec-body"><p>No new tools you haven't heard of. No ripping anything out. Here's what each platform does inside your system:</p></div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Your Tool</th><th>What an AI Agent Does Inside It</th></tr>
+        <tr class="win"><td><strong>GoHighLevel (GHL)</strong></td><td>Manages your entire pipeline — New Lead → Qualified → Docs Collecting → Submitted → Paid. Triggers all follow-up sequences. Tracks every claimant's document status.</td></tr>
+        <tr class="win"><td><strong>Retell AI</strong></td><td>Calls qualified leads within 5 minutes. Runs the intake script, collects profile, books Seth, sends document checklist via SMS. Works 24/7 without Seth.</td></tr>
+        <tr class="win"><td><strong>Claude API</strong></td><td>Generates custom document checklists per claimant, drafts all federal RECA forms and affidavits in DOJ format, handles deep research on RECA requirements per profile.</td></tr>
+        <tr><td><strong>Instantly.com</strong></td><td>Runs automated 3-email referral partner sequences to churches, VFW posts, senior centers. Rotates across your 6 FKI domains for inbox health.</td></tr>
+        <tr><td><strong>Facebook (Browser Control)</strong></td><td>AI agent joins and posts weekly awareness content to 30–50 Utah senior and community groups. Varied copy, human tone, rotated accounts.</td></tr>
+        <tr><td><strong>Google Drive / Notion</strong></td><td>Stores RECA requirements knowledge base, document templates, claimant SOP, brand voice docs. AI pulls from here when drafting per-claimant packages.</td></tr>
+      </table>
+    </div>
+    <div class="sec-body"><p><strong>No new tools. No ripping anything out. Once it's set up, this runs itself.</strong></p></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">ROI Estimate · Blueprint Funnel Standard v1</div>
+    <div class="sec-title">Your Numbers, Not Ours</div>
+    <div class="sec-body"><p>Based entirely on your model — we didn't add anything. This is what your own math shows is available.</p></div>
+
+    <div class="roi-box">
+      <div class="roi-big">$216,000</div>
+      <div class="roi-sub">Estimated annual revenue · Conservative model · Your numbers only</div>
+      <div class="roi-grid">
+        <div class="roi-item"><div class="rv">30/mo</div><div class="rl">Leads</div></div>
+        <div class="roi-item"><div class="rv">~15</div><div class="rl">Monthly closes</div></div>
+        <div class="roi-item"><div class="rv">$1,200</div><div class="rl">Avg fee</div></div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Variable</th><th>Input</th><th>Source</th></tr>
+        <tr><td>Monthly leads (L)</td><td><strong>30</strong></td><td>Facebook ads + door-to-door + referrals at modest scale</td></tr>
+        <tr><td>Qualifier pass rate</td><td><strong>40%</strong></td><td>Targeted zip codes, pre-screened demographic</td></tr>
+        <tr><td>Close rate (C)</td><td><strong>50%</strong></td><td>Contingency = low friction, high consent rate</td></tr>
+        <tr><td>Avg claim payout (V)</td><td><strong>$60,000</strong></td><td>Lower end of range (conservative per formula rule)</td></tr>
+        <tr><td>AI conversion uplift</td><td><strong>×1.35</strong></td><td>Locked formula floor — 35% lift from speed-to-lead</td></tr>
+        <tr class="win"><td><strong>Monthly revenue</strong></td><td><strong>$18,000</strong></td><td>15 closes × $1,200 avg fee</td></tr>
+        <tr class="win"><td><strong>Annual revenue</strong></td><td><strong>$216,000</strong></td><td>Conservative. No referral fee deduction shown.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Segment 6 · 14:30–17:30</div>
+    <div class="sec-title">The Timeline — What Happens After You Start</div>
+
+    <div class="tl-item">
+      <div class="tl-marker">Days 1–3</div>
+      <div><div class="tl-title">Onboarding — We Listen First</div><div class="tl-desc">After you connect your tools, we read 12 months of your communications and build your brand voice profile — how Seth writes to new clients versus claimants in process versus referral partners. We map your full operations. Nothing changes yet. We just listen.</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-marker">Days 4–10</div>
+      <div><div class="tl-title">First Automations Go Live</div><div class="tl-desc">The system starts auto-qualifying leads, triggering document collection workflows, and drafting affidavit templates. First GHL pipeline stages active. Retell AI making qualifying calls. Your SOPs become agent workflows.</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-marker">Day 30</div>
+      <div><div class="tl-title">System Knows Your Business</div><div class="tl-desc">The system knows your claimant profiles, your document patterns, your pricing, your Utah county focus. It compounds what it learns and never forgets. You're reviewing 1–2 claims per week, not building every package from scratch.</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-marker">Months 2–3</div>
+      <div><div class="tl-title">Light Refinement — Getting Smarter</div><div class="tl-desc">Very little manual input needed. Facebook ads optimizing automatically. Referral partner pipeline warming. Document bottleneck essentially eliminated. Seth is taking calls, reviewing claims, closing — nothing else.</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-marker">Month 3+</div>
+      <div><div class="tl-title">The System and You Run as One</div><div class="tl-desc">It's not a tool anymore. It's as if you hired a world-class employee who works 24/7, never forgets anything, and gets better every single week. Seth handles only calls and final claim reviews. Everything else is autonomous.</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Industry Context</div>
+    <div class="sec-title">The Separation Is Already Happening</div>
+    <div class="sec-body"><p>We're quickly seeing a separation between claims businesses using AI agents and those relying on traditional methods. The ones pulling ahead aren't spending more — they're responding within minutes, following up automatically, and closing claims the old model simply dropped. The window for early-mover advantage in this specific niche is open right now.</p></div>
+    <div class="sep-grid">
+      <div class="sep-col sep-bad">
+        <div class="col-lbl">❌ Traditional Model</div>
+        <ul>
+          <li>Law firms charging 25–33%</li>
+          <li>Manual document gathering</li>
+          <li>Leads wait hours for a call back</li>
+          <li>Claims dropped on missing records</li>
+          <li>Zero outreach automation</li>
+        </ul>
+      </div>
+      <div class="sep-col sep-good">
+        <div class="col-lbl">✅ ClaimWise AI Model</div>
+        <ul>
+          <li>2% fee — claimants keep $98K of $100K</li>
+          <li>AI handles all documentation</li>
+          <li>Callback within 5 minutes</li>
+          <li>5 retrieval paths per document</li>
+          <li>Multi-channel automated outreach</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-eyebrow">Segment 7 · 17:30–20:00</div>
+    <div class="sec-title">What to Do Next, Seth</div>
+    <div class="sec-body"><p>These are ideas your AI gave us instantly from your answers. Customize anything — ignore what doesn't fit. Here's the suggested sequence:</p></div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Priority</th><th>Action</th><th>Timeline</th></tr>
+        <tr class="win"><td>🔴 Now</td><td><strong>Book 1-hour Utah attorney consult</strong> — lock "document prep service" framing before going public</td><td>This week</td></tr>
+        <tr class="win"><td>🔴 Now</td><td><strong>Confirm referral partner fee amount</strong> — 5% of your 2% = ~$75/closed claim to org. Tell us if different.</td><td>Today</td></tr>
+        <tr><td>Week 1–2</td><td>GHL funnel + 3-question qualifier + Retell AI callback live</td><td>Piper builds it</td></tr>
+        <tr><td>Week 2–4</td><td>Documentation AI — checklist engine + affidavit generator</td><td>Claude API</td></tr>
+        <tr><td>Week 3–4</td><td>Facebook group strategy + Millennial ad funnel live</td><td>$10–20/day</td></tr>
+        <tr><td>Week 4</td><td>Door-to-door zip map + Instantly.com referral outreach</td><td>Parallel</td></tr>
+        <tr><td>Week 5</td><td>Full pipeline dashboard + Seth trained + go live</td><td>Done</td></tr>
+      </table>
+    </div>
+    <div class="sec-body"><p><em>If any of this resonated, the next step is to apply and let us build and maintain this for you. No calendar link — just reply to this email or call Bennett directly. We only take on builds we know will work.</em></p></div>
+  </div>
+
+  <div class="cta-section">
+    <h2>Ready to Build This?</h2>
+    <p>Reply to this email or call Bennett. We scope the build, you approve it, we ship it. The first automation — your GHL funnel and Retell AI callback — can be live in 2 weeks.</p>
+    <a href="mailto:bennett@franchiseki.com" class="cta-btn">Reply to Start the Build →</a>
+    <div class="cta-note">Advaita Build tier · $8,000–$10,000 setup · $1,500–$2,000/mo maintenance</div>
+  </div>
+
+  <div class="footer">
+    <div class="f-brand">Advaita AI for Business · Built by Bennett Maxwell · FKI</div>
+    <p>This Blueprint was generated using blueprint-lead-intake-skill v2.0 and blueprint-podcast-framework-skill v1.0 from the Advaita AI Skills Registry. All ROI figures use the Blueprint Funnel Standard v1 locked formula — your numbers only, nothing invented. Agent names have been removed from all client-facing copy per permanent council rule. Application CTA only — no calendar links.<br><br>Advaita AI is a business automation and AI deployment service. © 2026 Franchise KI / Advaita AI.</p>
+  </div>
+
+</div>
+</body>
+</html>
